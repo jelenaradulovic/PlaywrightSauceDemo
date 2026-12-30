@@ -24,8 +24,8 @@ export class ProductPage {
       '[data-test="remove-sauce-labs-backpack"]',
     );
     this.emptyCart = page.getByLabel("Cart, empty");
-    this.itemNames = page.getByTestId("inventory-item-name");
-    this.itemPrices = page.getByTestId("inventory-item-price");
+    this.itemNames = page.locator('[data-test="inventory-item-name"]');
+    this.itemPrices = page.locator('[data-test="inventory-item-price"]');
     this.sortDropdown = page.locator('[data-test="product-sort-container"]');
   }
 
@@ -52,4 +52,14 @@ export class ProductPage {
     const texts = await this.itemPrices.allTextContents();
     return texts.map((t) => parseFloat(t.replace("$", "")));
   }
+  
+  async addProductByName(name: string) {
+  await this.page
+    .locator(".inventory_item")
+    .filter({ has: this.page.getByText(name, { exact: true }) })
+    .getByRole("button", { name: "Add to cart" })
+    .click();
 }
+}
+
+

@@ -1,8 +1,8 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../page-objects/loginPage';
-import { ProductPage } from '../page-objects/productPage';
-import { BurgerMenuPage } from '../page-objects/burgerMenuPage';
-import userData from './test-data/users.json';
+import { test, expect } from "@playwright/test";
+import { LoginPage } from "../page-objects/loginPage";
+import { ProductPage } from "../page-objects/productPage";
+import { BurgerMenuPage } from "../page-objects/burgerMenuPage";
+import userData from "./test-data/users.json";
 
 const catalogViews = [
   { name: "Lazy Load", link: "lazyLoad" },
@@ -22,7 +22,7 @@ test.describe("Dynamic catalog", () => {
     await loginPage.login(
       process.env.SAUCE_USERNAME!,
       process.env.SAUCE_PASSWORD!,
-    )
+    );
     await expect(productPage.products).toBeVisible();
     await loginPage.burgerMenu.click();
     await burgerMenuPage.dynamicCatalog.click();
@@ -34,19 +34,4 @@ test.describe("Dynamic catalog", () => {
       await expect(page.getByText(`Dynamic Catalog - ${name}`)).toBeVisible();
     });
   }
-
- /* test("Chose Lazy Load", async ({ page }) => {
-    await burgerMenuPage.lazyLoad.click();
-    await expect(page.getByText("Dynamic Catalog - Lazy Load")).toBeVisible();
-  });
-
-  test("Chose spinner", async ({ page }) => {
-    await burgerMenuPage.spinner.click();
-    await expect(page.getByText("Dynamic Catalog - Spinner")).toBeVisible();
-  });
-
-  test("Chose Slider", async ({ page }) => {
-    await burgerMenuPage.slider.click();
-    await expect(page.getByText("Dynamic Catalog - Slider")).toBeVisible();
-  });*/
 });

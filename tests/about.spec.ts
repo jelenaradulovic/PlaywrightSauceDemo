@@ -23,7 +23,7 @@ test.describe("About", () => {
     await expect(productPage.products).toBeVisible();
     await loginPage.burgerMenu.click();
     await burgerMenuPage.about.click();
-    await expect(page).toHaveURL("https://saucelabs.com/");
+    await expect(page).toHaveURL(userData.about);
   });
 
   test("An error on an About page", async ({ page }) => {
@@ -34,6 +34,6 @@ test.describe("About", () => {
     await expect(productPage.products).toBeVisible();
     await loginPage.burgerMenu.click();
     await burgerMenuPage.about.click();
-    await expect(page).toHaveURL("https://saucelabs.com/error/404");
+    await expect(page).toHaveURL(userData.about + "error/404");
   });
 });

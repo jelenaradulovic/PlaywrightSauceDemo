@@ -1,35 +1,42 @@
-  {
-    "url": "https://www.saucedemo.com/",
-    
-    "standardUser": {
-      "username": "standard_user",
-      "password": "secret_sauce"
-    },
-    
-    "lockedOutUser": {
+{
+  "url": "https://www.saucedemo.com/",
+  "about": "https://saucelabs.com/",
+
+  "standardUser": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+
+  "lockedOutUser": {
     "username": "locked_out_user",
     "password": "secret_sauce"
   },
 
-    "problemUser": {
+  "problemUser": {
     "username": "problem_user",
     "password": "secret_sauce"
   },
 
-    "performanceGlitchUser": {
+  "performanceGlitchUser": {
     "username": "performance_glitch_user",
     "password": "secret_sauce"
   },
-    "errorUser": {
+  "errorUser": {
     "username": "error_user",
     "password": "secret_sauce"
   },
-    "visualUser": {
+  "visualUser": {
     "username": "visual_user",
     "password": "secret_sauce"
   },
-    "invalidPassUser": {
-      "username": "standard_user",
-      "password": "user_test123!"
-    }
+  "invalidPassUser": {
+    "username": "standard_user",
+    "password": "user_test123!"
+  },
+
+  "dataCheckout": {
+    "firstName": "Test",
+    "lastName": "Testic",
+    "zipCode": "12345"
   }
+}

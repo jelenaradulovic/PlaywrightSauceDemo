@@ -17,7 +17,7 @@ test.describe("Authentication", () => {
         process.env.SAUCE_USERNAME!,
         process.env.SAUCE_PASSWORD!,
       );
-      await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+      await expect(page).toHaveURL(userData.url + "inventory.html");
       await expect(productPage.products).toBeVisible();
     });
 
@@ -97,8 +97,6 @@ test.describe("Authentication", () => {
       page,
     }) => {
       await loginPage.login(
-        // userData.standardUser.username,
-        //  userData.standardUser.password,
         process.env.SAUCE_USERNAME!,
         process.env.SAUCE_PASSWORD!,
       );
